@@ -68,6 +68,25 @@ class CsConfig(LanguageConfig):
         return ["dotnet", f"./bin/build/{year}.dll", f"{day}", f"{part}"]
 
 
+# Haskell
+class HsConfig(LanguageConfig):
+    def get_file_extension() -> str:
+        return "hs"
+
+    def get_source_code(year: int, day: int, part: int) -> str:
+        return "main :: IO ()\nmain = do\n    input <- readFile \"input\"\n    -- TODO\n    return ()\n"
+
+    def get_working_dir(year: int, day: int, part: int) -> str:
+        return f"./{year}/day{day:02}"
+
+    def get_compile_command(year: int, day: int, part: int, release: bool) -> list[str]:
+        optimization = "-O2" if release else "-O0"
+        return ["ghc", optimization, "-v0", "-o", f"part{part}", f"part{part}.hs"]
+
+    def get_execute_command(year: int, day: int, part: int, release: bool) -> list[str]:
+        return [f"./part{part}"]
+
+
 # Python
 class PyConfig(LanguageConfig):
     def get_file_extension() -> str:
